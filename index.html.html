@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FELIZ CUMPLEAÑOS TAI 💛</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: 'Segoe UI', sans-serif;
+        overflow: hidden;
+        background: #ffd93d;
+        color: #222;
+    }
+
+    /* FONDO MINION */
+    .fondo {
+        position: fixed;
+        width: 200%;
+        height: 200%;
+        background:
+            radial-gradient(circle at 20% 20%, rgba(255,255,255,0.5), transparent 12%),
+            radial-gradient(circle at 80% 30%, rgba(255,255,255,0.4), transparent 10%),
+            linear-gradient(135deg, #ffd93d, #ffe66d, #ffc300);
+        animation: mover 16s infinite alternate ease-in-out;
+        z-index: -5;
+    }
+
+    @keyframes mover {
+        from { transform: translate(0, 0); }
+        to { transform: translate(-15%, -15%); }
+    }
+
+    /* OVEROL AZUL */
+    .overol {
+        position: fixed;
+        bottom: 0;
+        width: 100%;
+        height: 32%;
+        background: linear-gradient(to top, #064a9b, #1479d6);
+        border-top: 8px solid #1f2d3d;
+        z-index: -2;
+    }
+
+    .overol::before,
+    .overol::after {
+        content: "";
+        position: absolute;
+        top: -110px;
+        width: 110px;
+        height: 180px;
+        background: #1479d6;
+        border: 7px solid #1f2d3d;
+        border-radius: 30px;
+    }
+
+    .overol::before {
+        left: 25%;
+        transform: rotate(-20deg);
+    }
+
+    .overol::after {
+        right: 25%;
+        transform: rotate(20deg);
+    }
+
+    /* CONTENIDO */
+    .contenido {
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        position: relative;
+        padding: 20px;
+        box-sizing: border-box;
+    }
+
+    .tarjeta {
+        width: 86%;
+        max-width: 1050px;
+        min-height: 620px;
+        background: rgba(255, 217, 61, 0.92);
+        border: 8px solid #1f2d3d;
+        border-radius: 45px 45px 90px 90px;
+        box-shadow: 0 18px 40px rgba(0,0,0,0.35);
+        position: relative;
+        display: grid;
+        grid-template-columns: 1fr 1.2fr 1fr;
+        gap: 25px;
+        padding: 150px 35px 45px;
+        box-sizing: border-box;
+    }
+
+    /* BANDA DE LOS LENTES */
+    .banda {
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        height: 28px;
+        background: #1f2d3d;
+        z-index: 1;
+    }
+
+    /* OJOS MINION */
+    .ojos {
+        position: absolute;
+        top: 25px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        gap: 8px;
+        z-index: 3;
+    }
+
+    .ojo {
+        width: 135px;
+        height: 135px;
+        background: #d4d4d4;
+        border: 9px solid #1f2d3d;
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        box-shadow: inset 0 0 0 8px #9da3a6;
+    }
+
+    .parte-blanca {
+        width: 88px;
+        height: 88px;
+        background: white;
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .pupila {
+        width: 38px;
+        height: 38px;
+        background: #7b4a22;
+        border-radius: 50%;
+        border: 8px solid #111;
+        position: relative;
+    }
+
+    .pupila::after {
+        content: "";
+        position: absolute;
+        top: 5px;
+        left: 7px;
+        width: 10px;
+        height: 10px;
+        background: white;
+        border-radius: 50%;
+    }
+
+    /* COLUMNAS DE FOTOS */
+    .col {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 18px;
+        align-content: center;
+    }
+
+    .centro {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .fila-fotos {
+        display: flex;
+        gap: 18px;
+        margin-top: 22px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    img {
+        width: 120px;
+        height: 150px;
+        object-fit: cover;
+        border-radius: 25px;
+        border: 5px solid #1f2d3d;
+        outline: 5px solid white;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.28);
+        transition: 0.3s ease;
+        background: white;
+    }
+
+    img:hover {
+        transform: scale(1.08) rotate(3deg);
+    }
+
+    /* MENSAJE */
+    .mensaje {
+        background: white;
+        border: 6px solid #1f2d3d;
+        border-radius: 35px;
+        padding: 25px 22px;
+        text-align: center;
+        box-shadow: 0 10px 22px rgba(0,0,0,0.25);
+        max-width: 360px;
+    }
+
+    .mensaje h1 {
+        margin: 0;
+        font-size: 1.7em;
+        color: #1f2d3d;
+        text-shadow: 2px 2px 0 #ffd93d;
+    }
+
+    .mensaje p {
+        margin: 12px 0 0;
+        font-size: 16px;
+        font-weight: 600;
+        color: #0b4f9c;
+    }
+
+    /* BOCA */
+    .boca {
+        width: 120px;
+        height: 45px;
+        border-bottom: 8px solid #1f2d3d;
+        border-radius: 0 0 80px 80px;
+        margin-top: 18px;
+    }
+
+    /* OSITO TIPO BOB */
+    .osito {
+        position: absolute;
+        right: 70px;
+        bottom: 60px;
+        width: 115px;
+        height: 135px;
+        z-index: 4;
+    }
+
+    .cabeza-oso {
+        width: 95px;
+        height: 85px;
+        background: #8b5a2b;
+        border: 5px solid #1f2d3d;
+        border-radius: 45% 45% 50% 50%;
+        position: relative;
+        margin: auto;
+    }
+
+    .oreja {
+        width: 30px;
+        height: 30px;
+        background: #8b5a2b;
+        border: 5px solid #1f2d3d;
+        border-radius: 50%;
+        position: absolute;
+        top: -18px;
+    }
+
+    .oreja.izq {
+        left: -10px;
+    }
+
+    .oreja.der {
+        right: -10px;
+    }
+
+    .ojo-oso {
+        width: 9px;
+        height: 9px;
+        background: #111;
+        border-radius: 50%;
+        position: absolute;
+        top: 33px;
+    }
+
+    .ojo-oso.izq {
+        left: 28px;
+    }
+
+    .ojo-oso.der {
+        right: 28px;
+    }
+
+    .hocico {
+        width: 35px;
+        height: 25px;
+        background: #d8a36a;
+        border-radius: 50%;
+        position: absolute;
+        left: 50%;
+        bottom: 14px;
+        transform: translateX(-50%);
+    }
+
+    .hocico::after {
+        content: "";
+        position: absolute;
+        width: 8px;
+        height: 6px;
+        background: #111;
+        border-radius: 50%;
+        top: 6px;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+    .cuerpo-oso {
+        width: 78px;
+        height: 65px;
+        background: #8b5a2b;
+        border: 5px solid #1f2d3d;
+        border-radius: 35px 35px 25px 25px;
+        margin: -5px auto 0;
+    }
+
+    /* BANANAS FLOTANDO */
+    .banana {
+        position: absolute;
+        font-size: 25px;
+        bottom: -35px;
+        animation: flotar linear infinite;
+        user-select: none;
+        z-index: 2;
+    }
+
+    @keyframes flotar {
+        from {
+            transform: translateY(0) rotate(0deg);
+            opacity: 0;
+        }
+
+        10% {
+            opacity: 1;
+        }
+
+        90% {
+            opacity: 1;
+        }
+
+        to {
+            transform: translateY(-110vh) rotate(360deg);
+            opacity: 0;
+        }
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 850px) {
+        body {
+            overflow-y: auto;
+        }
+
+        .contenido {
+            height: auto;
+            min-height: 100vh;
+        }
+
+        .tarjeta {
+            grid-template-columns: 1fr;
+            padding-top: 170px;
+            min-height: auto;
+        }
+
+        .col {
+            grid-template-columns: repeat(2, 1fr);
+            justify-items: center;
+        }
+
+        img {
+            width: 105px;
+            height: 135px;
+        }
+
+        .ojo {
+            width: 105px;
+            height: 105px;
+        }
+
+        .parte-blanca {
+            width: 68px;
+            height: 68px;
+        }
+
+        .pupila {
+            width: 28px;
+            height: 28px;
+        }
+
+        .osito {
+            right: 20px;
+            bottom: 25px;
+            transform: scale(0.8);
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="fondo"></div>
+<div class="overol"></div>
+
+<div class="contenido">
+
+    <div class="tarjeta">
+
+        <!-- Banda negra y ojos -->
+        <div class="banda"></div>
+
+        <div class="ojos">
+            <div class="ojo">
+                <div class="parte-blanca">
+                    <div class="pupila"></div>
+                </div>
+            </div>
+
+            <div class="ojo">
+                <div class="parte-blanca">
+                    <div class="pupila"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Fotos izquierda -->
+        <div class="col">
+            <img src="5.jpg" alt="Foto 1">
+            <img src="6.JPEG" alt="Foto 2">
+            <img src="7.JPEG" alt="Foto 5">
+        </div>
+
+        <!-- Centro -->
+        <div class="centro">
+            <div class="mensaje">
+                <h1>MUAJAJAJAJA 🍌</h1>
+                <p>Kati, gracias por ser una amiga tan especial. Te quiero mucho y espero que este detalle te saque una sonrisa. 💛🍌💙</p>
+            </div>
+
+            <div class="boca"></div>
+
+            <div class="fila-fotos">
+                <img src="8.JPEG" alt="Foto 7">
+                <img src="9.jpeg" alt="Foto 8">
+            </div>
+        </div>
+
+        <!-- Fotos derecha -->
+        <div class="col">
+            <img src="10.jpg" alt="Foto 3">
+            <img src="11.jpeg" alt="Foto 4">
+            <img src="12.jpeg" alt="Foto 6">
+        </div>
+
+        <!-- Osito -->
+        <div class="osito">
+            <div class="cabeza-oso">
+                <div class="oreja izq"></div>
+                <div class="oreja der"></div>
+                <div class="ojo-oso izq"></div>
+                <div class="ojo-oso der"></div>
+                <div class="hocico"></div>
+            </div>
+            <div class="cuerpo-oso"></div>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+    function crearBanana() {
+        const b = document.createElement("div");
+        b.className = "banana";
+        b.innerHTML = "🍌";
+        b.style.left = Math.random() * 100 + "vw";
+        b.style.animationDuration = (4 + Math.random() * 5) + "s";
+        b.style.opacity = 0.5 + Math.random() * 0.5;
+        document.body.appendChild(b);
+
+        setTimeout(() => {
+            b.remove();
+        }, 9000);
+    }
+
+    setInterval(crearBanana, 500);
+</script>
+
+</body>
+</html>x
